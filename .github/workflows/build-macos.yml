@@ -116,7 +116,7 @@ jobs:
         run: make tarball
 
   # ===========================================================================
-  # Job 2: Build arm64 (Apple Silicon) on macos-14
+  # Job 2: Build arm64 (Apple Silicon) on WarpBuild
   # ===========================================================================
   build-arm64:
     needs: prepare-source
@@ -343,7 +343,7 @@ jobs:
           retention-days: 3
 
   # ===========================================================================
-  # Job 3: Build x86_64 (Intel) — cross-compiled on macos-14 (ARM)
+  # Job 3: Build x86_64 (Intel) — cross-compiled on an ARM runner
   # Note: macos-13 (Intel) runners are deprecated by GitHub.
   # ===========================================================================
   build-x86_64:
