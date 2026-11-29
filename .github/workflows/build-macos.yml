@@ -63,7 +63,7 @@ jobs:
   # Job 1: Prepare source tarball on cheap Linux runner
   # ===========================================================================
   prepare-source:
-    runs-on: ubuntu-latest
+    runs-on: warp-ubuntu-2404-x64-4x
     outputs:
       version: ${{ steps.version.outputs.VERSION }}
       release: ${{ steps.version.outputs.RELEASE }}
@@ -120,7 +120,7 @@ jobs:
   # ===========================================================================
   build-arm64:
     needs: prepare-source
-    runs-on: macos-26
+    runs-on: warp-macos-26-arm64-6x
     permissions:
       contents: read
       id-token: write
@@ -348,7 +348,7 @@ jobs:
   # ===========================================================================
   build-x86_64:
     needs: prepare-source
-    runs-on: macos-26
+    runs-on: warp-macos-26-arm64-6x
     permissions:
       contents: read
       id-token: write
@@ -579,7 +579,7 @@ jobs:
   # ===========================================================================
   universal-sign-notarize:
     needs: [prepare-source, build-arm64, build-x86_64]
-    runs-on: macos-26
+    runs-on: warp-macos-26-arm64-6x
     permissions:
       contents: write
       id-token: write
