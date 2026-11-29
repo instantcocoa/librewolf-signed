@@ -54,6 +54,9 @@ concurrency:
 
 env:
   SCCACHE_GHA_ENABLED: "false"
+  # mach shells out to terminal-notifier when a build finishes; on a headless
+  # runner it never returns, so the Build step hangs until its timeout.
+  MOZ_NOSPAM: "1"
 
 jobs:
   # ===========================================================================
