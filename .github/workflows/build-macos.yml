@@ -63,7 +63,7 @@ jobs:
   # Job 1: Prepare source tarball on cheap Linux runner
   # ===========================================================================
   prepare-source:
-    runs-on: ubuntu-latest
+    runs-on: warp-ubuntu-2404-x64-4x
     outputs:
       version: ${{ steps.version.outputs.VERSION }}
       release: ${{ steps.version.outputs.RELEASE }}
@@ -116,11 +116,11 @@ jobs:
         run: make tarball
 
   # ===========================================================================
-  # Job 2: Build arm64 (Apple Silicon) on macos-14
+  # Job 2: Build arm64 (Apple Silicon) on WarpBuild
   # ===========================================================================
   build-arm64:
     needs: prepare-source
-    runs-on: macos-26
+    runs-on: warp-macos-26-arm64-6x
     permissions:
       contents: read
       id-token: write
@@ -343,12 +343,12 @@ jobs:
           retention-days: 3
 
   # ===========================================================================
-  # Job 3: Build x86_64 (Intel) — cross-compiled on macos-14 (ARM)
+  # Job 3: Build x86_64 (Intel) — cross-compiled on an ARM runner
   # Note: macos-13 (Intel) runners are deprecated by GitHub.
   # ===========================================================================
   build-x86_64:
     needs: prepare-source
-    runs-on: macos-26
+    runs-on: warp-macos-26-arm64-6x
     permissions:
       contents: read
       id-token: write
@@ -579,7 +579,7 @@ jobs:
   # ===========================================================================
   universal-sign-notarize:
     needs: [prepare-source, build-arm64, build-x86_64]
-    runs-on: macos-26
+    runs-on: warp-macos-26-arm64-6x
     permissions:
       contents: write
       id-token: write

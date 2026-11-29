@@ -36,7 +36,7 @@ env:
 
 jobs:
   prepare-source:
-    runs-on: ubuntu-latest
+    runs-on: warp-ubuntu-2404-x64-4x
     outputs:
       version: ${{ steps.version.outputs.VERSION }}
       release: ${{ steps.version.outputs.RELEASE }}
@@ -78,7 +78,7 @@ jobs:
 
   build-arm64-test:
     needs: prepare-source
-    runs-on: macos-26
+    runs-on: warp-macos-26-arm64-6x
     timeout-minutes: 355
     env:
       LW_VERSION: ${{ needs.prepare-source.outputs.version }}
@@ -267,7 +267,7 @@ jobs:
 
   build-x86_64-test:
     needs: prepare-source
-    runs-on: macos-26
+    runs-on: warp-macos-26-arm64-6x
     timeout-minutes: 355
     env:
       LW_VERSION: ${{ needs.prepare-source.outputs.version }}
