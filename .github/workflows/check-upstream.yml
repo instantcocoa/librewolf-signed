@@ -8,7 +8,7 @@ on:
 
 jobs:
   check:
-    runs-on: warp-ubuntu-2404-x64-4x
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:

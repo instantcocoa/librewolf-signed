@@ -36,7 +36,7 @@ env:
 
 jobs:
   prepare-source:
-    runs-on: warp-ubuntu-2404-x64-4x
+    runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.version.outputs.VERSION }}
       release: ${{ steps.version.outputs.RELEASE }}
