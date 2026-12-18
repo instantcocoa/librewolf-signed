@@ -97,6 +97,14 @@ jobs:
       - name: Checkout (for scripts/assets)
         uses: actions/checkout@v4
 
+      # Firefox 162+ requires macOS SDK >= 27.2; the runner default is Xcode 26.x.
+      - name: Select Xcode 27.2
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          echo "DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer" >> "$GITHUB_ENV"
+          xcrun --show-sdk-path
+          xcrun --show-sdk-version
+
       - name: Free disk space
         run: |
           sudo rm -rf /Library/Developer/CoreSimulator/Volumes/* || true
@@ -285,6 +293,14 @@ jobs:
     steps:
       - name: Checkout (for scripts/assets)
         uses: actions/checkout@v4
+
+      # Firefox 162+ requires macOS SDK >= 27.2; the runner default is Xcode 26.x.
+      - name: Select Xcode 27.2
+        run: |
+          sudo xcode-select -s /Applications/Xcode_27.2.app
+          echo "DEVELOPER_DIR=/Applications/Xcode_27.2.app/Contents/Developer" >> "$GITHUB_ENV"
+          xcrun --show-sdk-path
+          xcrun --show-sdk-version
 
       - name: Free disk space
         run: |
